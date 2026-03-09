@@ -1,0 +1,20 @@
+def insertsort(arr):
+    n = len(arr)
+    for i in range(1, n):
+        key = arr[i]
+        j = i - 1
+        # Move elements of arr[0..i-1], that are greater than key, one position ahead
+        while j >= 0 and arr[j] > key:
+            arr[j + 1] = arr[j]
+            j -= 1
+        arr[j + 1] = key
+    return arr
+
+# Example usage:
+arr1 = [4, 1, 3, 9, 7]
+arr2 = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+arr3 = [4, 1, 9]
+
+print(insertsort(arr1))  # Output: [1, 3, 4, 7, 9]
+print(insertsort(arr2))  # Output: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+print(insertsort(arr3))  # Output: [1, 4, 9]
